@@ -3,6 +3,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/defuddle-dotnet",
+      "destination": "/defuddle-dotnet/",
+      "permanent": true
+    },
+    {
       "source": "/e2e-dotnet",
       "destination": "/e2e-dotnet/",
       "permanent": true
@@ -244,6 +249,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/defuddle-dotnet/:path(.*)",
+      "destination": "https://defuddle-dotnet.vercel.app/defuddle-dotnet/:path"
+    },
     {
       "source": "/e2e-dotnet/:path(.*)",
       "destination": "https://e2e-dotnet.vercel.app/e2e-dotnet/:path"
