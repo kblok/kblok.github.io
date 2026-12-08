@@ -32,7 +32,6 @@ I start fx myself, because the factory does not launch it the way it fires a clo
 
 The orchestrator cannot push into that session, so the worker has to ask. `report_needs_answer` puts the question on the dashboard, and I answer it in the fx session, not as a comment on the issue. `update_issue_status` goes back to `working`, or to `blocked` with the numbers it is waiting on. `get_messages` is the inbox, so a red build, a conflict, a review, or the blockers being done all come back through that one call. The worker calls it after the PR is open, and it keeps calling it every few minutes until the PR is merged or closed, and once the session is already over that same call just says so.
 
-The commits, if you want them, are [the MCP server](https://github.com/hardkoded/oss-orchestrator/commit/5f6c4848a5bb4d129e4d137fd029ef16d589aaef), [the answer when the session is already over](https://github.com/hardkoded/oss-orchestrator/commit/8331aff60b0f6244977a3f91b5cb944296566d34), and [the follow-up](https://github.com/hardkoded/oss-orchestrator/commit/88ff94b83dc67f3ade1503ad33e20e6ad86d0f6d).
 
 ## Final words
 
