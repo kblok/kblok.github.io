@@ -28,21 +28,11 @@ ln -s "$PWD/skills/orc-worker" ~/.fx/skills/orc-worker
 
 Then, in a new fx session, I run `/orc-worker owner/repo`, with an issue number when I already know which one I want. The skill calls `claim_issue`, gets the worker prompt back, and follows it. One issue per session. If nothing is free, it says so and stops.
 
-I start fx myself, because the factory does not launch it the way it fires a cloud routine. A claim also skips the work slots, the max sessions, and "Take new issues", because I already decided a session should run. After the claim, that session counts toward the limits, so the next cloud launch will not take the same issue. A launch and a claim hold one lock from the check to the save, and if they both reach for the same issue, the local one wins.
+I start fx myself, because the factory does not launch it the way it fires a cloud routine. A claim also skips the work slots, the max sessions, and "Take new issues", because I already decided a session should run. After the claim, that session counts toward the limits, so the next cloud launch leaves the issue alone, and if they both reach for it the local session keeps it.
 
-The orchestrator cannot push into that session, so the worker has to ask. `report_needs_answer` puts the question on the dashboard, and I answer it in the fx session, not as a comment on the issue. `update_issue_status` goes back to `working`, or to `blocked` with the numbers it is waiting on. `get_messages` is the inbox, so a red build, a conflict, a review, or the blockers being done all come back through that one call. The worker calls it after the PR is open, and it keeps calling it every few minutes until the PR is merged or closed.
+The orchestrator cannot push into that session, so the worker has to ask. `report_needs_answer` puts the question on the dashboard, and I answer it in the fx session, not as a comment on the issue. `update_issue_status` goes back to `working`, or to `blocked` with the numbers it is waiting on. `get_messages` is the inbox, so a red build, a conflict, a review, or the blockers being done all come back through that one call. The worker calls it after the PR is open, and it keeps calling it every few minutes until the PR is merged or closed, and once the session is already over that same call just says so.
 
-## fx gives up after 30 seconds
-
-The first version saved the local session in the same config document the pass saves. A pass holds that lock for about a minute, and fx gives up on a tool call after 30 seconds, so a claim that landed while a pass was writing got cancelled, and the worker just sat there. You can do that math without a spreadsheet.
-
-Local sessions now live in their own document, id `local`, one entry per `owner/name#issue`. The tools read and save only that document, so they never wait for a pass. A pass still needs to see them, so it attaches the sessions in memory, and when it has to end one, or leave a message, it does a short save of that document and lets go.
-
-The poll had a second sharp edge. The worker calls `get_messages` until the PR is merged, and the pass that sees the merge ends the session first, so the next poll threw and the agent log filled up with a stack trace for a thing that had already finished. Now that call answers in a normal sentence. The session is gone, which happens when the PR is merged or closed, the issue is closed, or I park it. Check that, stop calling, and if the PR is merged or closed, remove the worktree. No exception.
-
-In dry run the tools still change nothing, and they say so and refuse.
-
-The three commits are [the MCP server](https://github.com/hardkoded/oss-orchestrator/commit/5f6c4848a5bb4d129e4d137fd029ef16d589aaef), [a normal answer when the session has already ended](https://github.com/hardkoded/oss-orchestrator/commit/8331aff60b0f6244977a3f91b5cb944296566d34), and [the separate document, so fx is not waiting on a pass](https://github.com/hardkoded/oss-orchestrator/commit/88ff94b83dc67f3ade1503ad33e20e6ad86d0f6d).
+The commits, if you want them, are [the MCP server](https://github.com/hardkoded/oss-orchestrator/commit/5f6c4848a5bb4d129e4d137fd029ef16d589aaef), [the answer when the session is already over](https://github.com/hardkoded/oss-orchestrator/commit/8331aff60b0f6244977a3f91b5cb944296566d34), and [the follow-up](https://github.com/hardkoded/oss-orchestrator/commit/88ff94b83dc67f3ade1503ad33e20e6ad86d0f6d).
 
 ## Final words
 
