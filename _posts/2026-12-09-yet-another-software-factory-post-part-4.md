@@ -11,9 +11,8 @@ I restarted the orchestrator in the middle of a local session, and the worker ju
 
 In [Part 3](/blog/yet-another-software-factory-post-part-3) I start [fx](https://fx.sh) by hand. It claims an issue on the loopback MCP server, and then it has to call `get_messages`, because the orchestrator cannot push into a terminal I opened the way it can message a cloud session. [ACP](https://fx.sh/docs/using-fx/acp) is how the orchestrator got a handle on the local one, so it can start it, send to it, and read what it does.
 
-The repo is still [hardkoded/oss-orchestrator](https://github.com/hardkoded/oss-orchestrator).
 
-## The orchestrator runs fx
+## The orchestrator now runs fx
 
 `fx acp` runs fx as a server, and the .NET agent talks to it over stdin and stdout. A profile on the Agents tab is the setup I used to type into a terminal: the repo, the folder, the model, the provider, the effort, and the permission mode. One enabled profile runs one live session. On a pass the agent claims the next free issue, the same claim the MCP tool uses, creates a worktree on `fix/<issue>`, starts fx there, and sends the worker prompt. The worker is told the worktree already exists, and that the orchestrator removes it when the issue is finished. A failed launch rolls the claim back, so the issue stays free.
 
