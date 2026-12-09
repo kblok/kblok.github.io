@@ -44,11 +44,6 @@ The first version on the dashboard showed "Running", or a call id like `call_01a
 
 The completion update only carries the call id, so the runner remembers the label and appends `(completed)` or `(failed)`. Those updates were already streaming for the turn, so the page spends no extra model tokens on them.
 
-## What the fake server was too polite about
-
-The first real `session/new` came back `-32602`, "Each HTTP MCP server requires headers". fx wants that field even when the list is empty. On that error the client retries the launch with no MCP servers, which would have given me a worker that could not claim, report, or read messages, looking like it was thinking, so it now sends `"headers": []`. Smoke the server you will actually run.
-
-The other one had been sitting in the database since the config was seeded on Windows, as `C:\Source\hardkoded\e2e-dotnet`, and a Mac worker still received that path. The fx log shows it mapping the folder itself. On load, a `<drive>:\Source\…` path is rewritten to `~/Code/…` when that directory exists, and the healed path is saved back, in [e1c9139](https://github.com/hardkoded/oss-orchestrator/commit/e1c9139fae958cc8643ef2ed87c2afefacf3e135). The database was remembering a machine I was not sitting at.
 
 ## Final words
 
