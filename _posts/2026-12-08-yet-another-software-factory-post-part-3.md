@@ -38,3 +38,12 @@ The orchestrator cannot push into that session, so the worker has to ask. `repor
 The paid session can run out. A local fx session, on a free model like flint-v1.1, can claim the next issue, and the console app still decides what is claimed, what is blocked, and what the worker is told about its PR. Same rule as [Part 1](/blog/yet-another-software-factory-post). The model writes the code. The orchestrator stays boring.
 
 Don't stop coding!
+
+## The series
+
+| Part | Post | What it's about |
+| --- | --- | --- |
+| 1 | [Part 1](/blog/yet-another-software-factory-post) | A console app and a dashboard, so launching a worker stays boring code. |
+| 2 | [Part 2](/blog/yet-another-software-factory-post-part-2) | Cloud sessions that waited for a repo, and the orchestrator watching the PR. |
+| 3 (you are here) | [Part 3](/blog/yet-another-software-factory-post-part-3) | I ran out of tokens and started fx by hand on a free model. |
+| 4 | [Part 4](/blog/yet-another-software-factory-post-part-4) | The orchestrator runs fx over ACP, on this PC and on other machines in my network. |

@@ -163,3 +163,12 @@ The agents can take the issues. The orchestrator stays a console app, a free-tie
 I still want to read the code. That's the part I don't want to hand over.
 
 Don't stop coding!
+
+## The series
+
+| Part | Post | What it's about |
+| --- | --- | --- |
+| 1 (you are here) | [Part 1](/blog/yet-another-software-factory-post) | A console app and a dashboard, so launching a worker stays boring code. |
+| 2 | [Part 2](/blog/yet-another-software-factory-post-part-2) | Cloud sessions that waited for a repo, and the orchestrator watching the PR. |
+| 3 | [Part 3](/blog/yet-another-software-factory-post-part-3) | I ran out of tokens and started fx by hand on a free model. |
+| 4 | [Part 4](/blog/yet-another-software-factory-post-part-4) | The orchestrator runs fx over ACP, on this PC and on other machines in my network. |
