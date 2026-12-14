@@ -26,3 +26,7 @@
   name: Windows
 - slug: testing
   name: Testing
+- slug: e2e
+  name: E2E
+- slug: maui
+  name: MAUI
