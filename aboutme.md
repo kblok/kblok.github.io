@@ -50,6 +50,14 @@ And here's the thing I only noticed recently. In 2004 I wrote code so developers
 
 **It turns out my whole career has been the same job: removing the boring part between what you mean and what the machine does.** Agents are just the next boring part to remove.
 
+**Open-source in the AI era**
+
+I still build open source for the same two reasons, helping the community and learning some technology, but these days there is a third one sitting next to them: learning how to work with agents without losing contact with the code. So I built a small factory. An agent claims the issue and opens the pull request, and the thing that starts the worker, and the thing that watches that pull request, stay boring code. That boring code is a .NET console app, [oss-orchestrator](https://github.com/hardkoded/oss-orchestrator), with a dashboard so I can actually see what is running. I tried skipping all of that and telling a Claude session "you are now an orchestrator". The session forgot. I wrote the story in [yet another "I build a software factory" post](https://www.hardkoded.com/blog/yet-another-software-factory-post), and then it kept going in [part 2](https://www.hardkoded.com/blog/yet-another-software-factory-post-part-2), [part 3](https://www.hardkoded.com/blog/yet-another-software-factory-post-part-3), and [part 4](https://www.hardkoded.com/blog/yet-another-software-factory-post-part-4).
+
+In that series the factory runs on four repos. [Puppeteer-Sharp](https://www.puppeteersharp.com) is still the C# port of Puppeteer. [E2E .NET](https://www.hardkoded.com/e2e-dotnet/) is my port of e2e: you describe a goal, an agent drives the app, and then you check the result with locators. [Vercel AI SDK for .NET](https://www.hardkoded.com/vercel-ai-sdk-dotnet/) is my C# port of Vercel's AI SDK, a toolkit for AI apps and agents. [TypeSafe SDK for .NET](https://www.hardkoded.com/typesafe-sdk-dotnet/) is my .NET client for TypeSafe AI, typed questions and typed answers. E2E, the Vercel SDK, and TypeSafe are community ports, not the official libraries. [Defuddle .NET](https://www.hardkoded.com/defuddle-dotnet/) is another port in that same habit, and the factory posts don't cover it: it pulls the main content out of a page as clean HTML or Markdown.
+
+The agents can take the issues, but I still want to read the code. That's the part I don't want to hand over.
+
 **Final words**
 
 I love the open source community. I love not only contributing to open source projects but also helping developers be part of this great community.
