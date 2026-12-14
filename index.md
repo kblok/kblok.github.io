@@ -37,8 +37,16 @@ Dev notes from the maintainer of [Puppeteer-Sharp](https://github.com/hardkoded/
     <span>The book. End-to-end automation with the real browser.</span>
   </li>
   <li>
-    <a href="https://github.com/hardkoded/cronito">cronito</a>
-    <span>A small tool for scheduling work with coding agents.</span>
+    <a href="https://www.hardkoded.com/vercel-ai-sdk-dotnet/">Vercel AI SDK for .NET</a>
+    <span>My C# port of Vercel’s AI SDK. A toolkit for AI apps and agents.</span>
+  </li>
+  <li>
+    <a href="https://www.hardkoded.com/typesafe-sdk-dotnet/">TypeSafe SDK for .NET</a>
+    <span>My .NET port of the TypeSafe AI client. Typed questions and answers.</span>
+  </li>
+  <li>
+    <a href="https://www.hardkoded.com/e2e-dotnet/">E2E .NET</a>
+    <span>My .NET port of e2e. Describe a goal, let an agent drive the app, then check it with locators.</span>
   </li>
 </ul>
 
