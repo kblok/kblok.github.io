@@ -28,6 +28,11 @@
       "permanent": true
     },
     {
+      "source": "/nextjs-dotnet-server-actions",
+      "destination": "/nextjs-dotnet-server-actions/",
+      "permanent": true
+    },
+    {
       "source": "/puppeteer-sharp",
       "destination": "https://www.puppeteersharp.com/",
       "permanent": true
@@ -273,6 +278,10 @@
     {
       "source": "/vercel-ai-sdk-dotnet/:path(.*)",
       "destination": "https://vercel-ai-sdk-dotnet.vercel.app/vercel-ai-sdk-dotnet/:path"
+    },
+    {
+      "source": "/nextjs-dotnet-server-actions/:path(.*)",
+      "destination": "https://nextjs-dotnet-server-actions.vercel.app/nextjs-dotnet-server-actions/:path"
     }
   ]
 }
